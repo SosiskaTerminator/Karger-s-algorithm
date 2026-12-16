@@ -2,6 +2,10 @@ build/
 gui/__pycache__/
 *.png
 *.svg
+<<<<<<< HEAD
 *.exe
 docs/
 .vscode/
+=======
+.vscode
+>>>>>>> origin/main
