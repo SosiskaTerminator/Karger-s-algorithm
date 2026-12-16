@@ -2,3 +2,6 @@ build/
 gui/__pycache__/
 *.png
 *.svg
+*.exe
+docs/
+.vscode/
