@@ -432,7 +432,7 @@ void lift_side(std::vector<char>& side, const std::vector<int>& up) {
     side = std::move(out);
 }
 
-// Точный минимум на маленьком графе: перебираем все разрезы, 2^k вариантов.
+// Точный минимум на маленьком графе: перебираем все разрезы, 2^(k - 1) - 1 вариантов.
 int leaf_cut(State& state, int& mask_out) {
     const int m = static_cast<int>(state.w.size());
     std::vector<int> verts;
@@ -454,7 +454,7 @@ int leaf_cut(State& state, int& mask_out) {
 
     int best = std::numeric_limits<int>::max();
     int best_mask = 1;
-    const int limit = 1 << k;
+    const int limit = 1 << (k - 1) - 1;
 
     for (int mask = 1; mask < limit - 1; ++mask) {
         if (between && (((mask >> s_bit) & 1) == 0 || ((mask >> t_bit) & 1) == 1)) continue;
@@ -624,7 +624,7 @@ Cut stoer_wagner(const Matrix& source) {
 
 // Нижняя оценка вероятности успеха одного прогона Штейна.
 // На листе вероятность 1, дальше p(n) >= 1 - (1 - keep * p(t))^2,
-// где keep = (t-1)(t-2)/(n(n-1)) — шанс, что стягивание до t не тронет минимум.
+// где keep = t(t-1)/(n(n-1)) — шанс, что стягивание до t не тронет минимум.
 double stein_success_bound(int n) {
     std::vector<double> p(n + 1, 1.0);
 
@@ -636,7 +636,7 @@ double stein_success_bound(int n) {
             continue;
         }
 
-        const double keep = static_cast<double>(t - 1) * (t - 2)
+        const double keep = static_cast<double>(t) * (t - 1)
             / (static_cast<double>(i) * (i - 1));
         const double q = std::min(1.0, keep) * p[t];
         p[i] = std::min(1.0, 1.0 - (1.0 - q) * (1.0 - q));
